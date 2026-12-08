@@ -1,6 +1,7 @@
 module org.example.hojaverde {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens org.example.hojaverde to javafx.fxml;
