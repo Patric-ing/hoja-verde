@@ -1,12 +1,14 @@
-package cl.hojaverde.modelo;
+package cl.hojaverde.model;
+
+
 
 import java.time.LocalDate;
 
-public class PedidoArbol extends Pedido implements Instalable{
+public class OrderTree extends Order implements Install {
     private double altura;
     private boolean plantacionIncluida;
 
-    public PedidoArbol(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double altura, boolean plantacionIncluida) {
+    public OrderTree(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double altura, boolean plantacionIncluida) {
 
         super(identificador, comuna, direccionEntrega, fechaComprometida);
 

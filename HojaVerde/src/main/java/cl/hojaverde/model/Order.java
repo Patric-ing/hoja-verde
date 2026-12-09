@@ -1,16 +1,16 @@
-package cl.hojaverde.modelo;
+package cl.hojaverde.model;
 
 import java.time.LocalDate;
 
-public abstract class Pedido {
+public abstract class Order {
 
     private final String identificador;
     private Comuna comuna;
     private String direccionEntrega;
     private LocalDate fechaComprometida;
-    private EstadoPedido estado;
+    private OrderState estado;
 
-    public Pedido(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida) {
+    public Order(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida) {
 
         if (identificador == null || identificador.isBlank()){
             throw new IllegalArgumentException("El identificador no puede estar vacío.");
@@ -28,7 +28,7 @@ public abstract class Pedido {
         this.comuna = comuna;
         this.direccionEntrega = direccionEntrega;
         this.fechaComprometida = fechaComprometida;
-        this.estado = EstadoPedido.SOLICITADO;
+        this.estado = OrderState.SOLICITADO;
     }
     public abstract double calcularPrecio();
 
@@ -48,7 +48,7 @@ public abstract class Pedido {
         return fechaComprometida;
     }
 
-    public EstadoPedido getEstado() {
+    public OrderState getEstado() {
         return estado;
     }
 
@@ -75,14 +75,14 @@ public abstract class Pedido {
 
     public void avanzarEstado() {
 
-        if (estado == EstadoPedido.SOLICITADO) {
-            estado = EstadoPedido.PREPARADO;
+        if (estado == OrderState.SOLICITADO) {
+            estado = OrderState.PREPARADO;
 
-        }else if (estado == EstadoPedido.PREPARADO) {
-            estado = EstadoPedido.DESPACHADO;
+        }else if (estado == OrderState.PREPARADO) {
+            estado = OrderState.DESPACHADO;
 
-        }else if (estado == EstadoPedido.DESPACHADO) {
-            estado = EstadoPedido.INSTALADO;
+        }else if (estado == OrderState.DESPACHADO) {
+            estado = OrderState.INSTALADO;
         }
     }
 }

@@ -1,13 +1,13 @@
-package cl.hojaverde.modelo;
+package cl.hojaverde.model;
 
 import java.time.LocalDate;
 
-public class PedidoPlantaInterior extends Pedido{
+public class OrderInsidePlant extends Order {
 
     private double diametroMaceta;
     private boolean macetaDecorativa;
 
-    public PedidoPlantaInterior(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double diametroMaceta, boolean macetaDecorativa) {
+    public OrderInsidePlant(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double diametroMaceta, boolean macetaDecorativa) {
 
         super(identificador, comuna, direccionEntrega, fechaComprometida);
 

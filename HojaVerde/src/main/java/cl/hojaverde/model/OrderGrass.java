@@ -1,12 +1,12 @@
-package cl.hojaverde.modelo;
+package cl.hojaverde.model;
 
 import java.time.LocalDate;
 
-public class PedidoPasto extends Pedido implements Instalable{
+public class OrderGrass extends Order implements Install {
     private double metrosCuadrados;
     private boolean preparacionTerreno;
 
-    public PedidoPasto(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double metrosCuadrados, boolean preparacionTerreno) {
+    public OrderGrass(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double metrosCuadrados, boolean preparacionTerreno) {
 
         super(identificador, comuna, direccionEntrega, fechaComprometida);
 
@@ -28,7 +28,7 @@ public class PedidoPasto extends Pedido implements Instalable{
     }
     @Override
     public double horasInstalacion(){
-        reutrn metrosCuadrados * 2;
+        return metrosCuadrados * 2;
     }
 
     public double getMetrosCuadrados() {

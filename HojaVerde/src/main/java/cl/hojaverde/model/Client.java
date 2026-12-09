@@ -1,16 +1,16 @@
-package cl.hojaverde.modelo;
+package cl.hojaverde.model;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Cliente {
+public class Client {
 
     private String rut;
     private String nombreCompleto;
     private String direccion;
-    private List<Pedido> pedidos;
+    private List<Order> orders;
 
-    public Cliente(String rut, String nombreCompleto, String direccion) {
+    public Client(String rut, String nombreCompleto, String direccion) {
 
         if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT no puede estar vacio.");
@@ -26,25 +26,27 @@ public class Cliente {
         this.rut = rut;
         this.nombreCompleto = nombreCompleto;
         this.direccion = direccion;
-        this.pedidos = new ArrayList<>();
+        this.orders = new ArrayList<>();
     }
-    public void agregarPedido(Pedido pedido) {
-        if (pedido == null){
-            throw new IllegalArgumentException("El pedido no puede ser nulo.")
+    public void agregarPedido(Order order) {
+        if (order == null){
+            throw new IllegalArgumentException("El pedido no puede ser nulo.");
         }
-        pedidos.add(pedido);
+        orders.add(order);
     }
-    public void eliminarPedido(Pedido pedido) {
-        pedidos.remove(pedido);
+    public void eliminarPedido(Order order) {
+
+        orders.remove(order);
     }
     public int getCantidadPedidos(){
-        return pedidos.size();
+
+        return orders.size();
     }
     public double calcularTotalPedidos(){
         double total = 0;
-        boolean aplicaDescuento = pedidos.size() >=3;
-        for (Pedido pedido : pedidos){
-            double precio = pedido.calcularPrecio();
+        boolean aplicaDescuento = orders.size() >=3;
+        for (Order order : orders){
+            double precio = order.calcularPrecio();
             if (aplicaDescuento){
                 precio = precio * 0.90;
             }
@@ -65,7 +67,7 @@ public class Cliente {
         return direccion;
     }
 
-    public List<Pedido> getPedidos() {
-        return new ArrayList<>(pedidos);
+    public List<Order> getPedidos() {
+        return new ArrayList<>(orders);
     }
 }
