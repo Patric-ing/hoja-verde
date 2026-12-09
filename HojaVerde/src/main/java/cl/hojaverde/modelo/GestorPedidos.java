@@ -31,6 +31,14 @@ public class GestorPedidos {
     public int getCantidadClientes() {
         return clientes.size();
     }
+    public int getCantidadPedidosGeneral(){
+        int cantidad = 0;
+
+        for (Cliente cliente : clientes) {
+            cantidad = cantidad + cliente.getCantidadPedidos();
+        }
+        return cantidad;
+    }
     public boolean agregarPedidoCliente(String rut, Pedido pedido) {
         Cliente cliente = buscarClientePorRut(rut);
 
