@@ -2,7 +2,7 @@ package cl.hojaverde.modelo;
 
 import java.time.LocalDate;
 
-public class PedidoPasto extends Pedido{
+public class PedidoPasto extends Pedido implements Instalable{
     private double metrosCuadrados;
     private boolean preparacionTerreno;
 
@@ -25,6 +25,10 @@ public class PedidoPasto extends Pedido{
         }
         return precio;
 
+    }
+    @Override
+    public double horasInstalacion(){
+        reutrn metrosCuadrados * 2;
     }
 
     public double getMetrosCuadrados() {

@@ -2,7 +2,7 @@ package cl.hojaverde.modelo;
 
 import java.time.LocalDate;
 
-public class PedidoArbol extends Pedido{
+public class PedidoArbol extends Pedido implements Instalable{
     private double altura;
     private boolean plantacionIncluida;
 
@@ -23,6 +23,10 @@ public class PedidoArbol extends Pedido{
             precio = precio + 12000;
         }
         return precio;
+    }
+    @Override
+    public double horasInstalacion(){
+        return altura * 2;
     }
 
     public double getAltura() {
