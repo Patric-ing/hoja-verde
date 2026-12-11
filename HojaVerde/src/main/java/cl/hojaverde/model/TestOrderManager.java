@@ -58,6 +58,36 @@ public class TestOrderManager {
         System.out.println("Pedidos restantes: " + gestor.getCantidadPedidosGeneral());
         System.out.println("Total restante: " + gestor.calcularTotalGeneral());
 
+        try {
+            gestor.agregarCliente(client1);
+        }catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            gestor.agregarCliente(null);
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            gestor.agregarPedidoCliente(client1.getRut(), order1);
+        }catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            gestor.agregarPedidoCliente(client1.getRut(), null);
+        }catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        gestor.getClientes().clear();
+
+        System.out.println("Clientes registrados: " + gestor.getCantidadClientes());
+
+        System.out.println("Puede avanzar el estado del pedido: " + gestor.avanzarEstadoPedido(order1.getIdentificador()));
+
 
 
     }

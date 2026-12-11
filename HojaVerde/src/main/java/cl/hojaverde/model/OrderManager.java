@@ -11,6 +11,12 @@ public class OrderManager {
         this.clients = new ArrayList<>();
     }
     public void agregarCliente(Client client){
+        if (client == null) {
+            throw new IllegalArgumentException("Debes ingresar un cliente para continuar.");
+        }
+        if (buscarClientePorRut(client.getRut()) != null) {
+            throw new IllegalArgumentException("Ese RUT ya esta registrado");
+        }
         clients.add(client);
     }
     public Client buscarClientePorRut(String rut) {
@@ -40,6 +46,12 @@ public class OrderManager {
         return cantidad;
     }
     public boolean agregarPedidoCliente(String rut, Order order) {
+        if(order == null) {
+            throw new IllegalArgumentException("Debes ingresar un pedido para continuar.");
+        }
+        if (buscarPedidoPorIdentificador(order.getIdentificador()) != null) {
+            throw new IllegalArgumentException("Ese pedido ya esta registrado.");
+        }
         Client client = buscarClientePorRut(rut);
 
         if(client != null) {
@@ -72,14 +84,14 @@ public class OrderManager {
 
         Order order = buscarPedidoPorIdentificador(identificador);
 
-        if (order != null){
+        if (order != null && order.getEstado() != OrderState.INSTALADO){
             order.avanzarEstado();
             return true;
         }
         return false;
     }
     public List<Client> getClientes() {
-        return clients;
+        return new ArrayList<>(clients);
     }
     public boolean eliminarPedidoCliente(String rut, String identificador) {
 
