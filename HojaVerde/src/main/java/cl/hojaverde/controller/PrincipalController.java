@@ -5,6 +5,7 @@ import cl.hojaverde.model.Order;
 import cl.hojaverde.model.Client;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Alert;
 
 public class PrincipalController {
     private OrderManager orderManager;
@@ -33,18 +34,28 @@ public class PrincipalController {
         lblTotalGeneral.setText(String.format("$%.0f", obtenerTotalGeneral()));
     }
     public boolean registrarPedido(String rut, Order order){
-        boolean registrado = orderManager.agregarPedidoCliente(rut, order);
 
-        if(registrado){
-            actualizarIndicadores();
+        try{
+            boolean registrado = orderManager.agregarPedidoCliente(rut, order);
+
+            if(registrado){
+                actualizarIndicadores();
+            } else{
+                mostrarError("No se encontro al cliente.");
+            }
+            return registrado;
+        }catch (IllegalArgumentException e){
+            mostrarError(e.getMessage());
+            return false;
         }
-        return registrado;
     }
     public boolean eliminarPedido(String rut, String identificador) {
         boolean eliminado = orderManager.eliminarPedidoCliente(rut, identificador);
 
         if (eliminado){
             actualizarIndicadores();
+        }else {
+            mostrarError("No se encontro el pedido del cliente.");
         }
         return eliminado;
     }
@@ -56,16 +67,35 @@ public class PrincipalController {
 
         if(actualizado){
             actualizarIndicadores();
+        }else{
+            mostrarError("El pedido no existe o ya esta instalado.");
         }
         return actualizado;
     }
     public void registrarCliente(Client client){
-        orderManager.agregarCliente(client);
-        actualizarIndicadores();
+        try {
+            orderManager.agregarCliente(client);
+            actualizarIndicadores();
+        }catch (IllegalArgumentException e){
+            mostrarError(e.getMessage());
+        }
     }
     public void eliminarCliente(String rut) {
-        orderManager.eliminarCliente(rut);
-        actualizarIndicadores();
+        if(orderManager.buscarClientePorRut(rut) != null) {
+            orderManager.eliminarCliente(rut);
+            actualizarIndicadores();
+        }else {
+            mostrarError("No se encontro al cliente.");
+        }
+
+    }
+
+    private void mostrarError(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setTitle("Hoja verde");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
     }
 
 
