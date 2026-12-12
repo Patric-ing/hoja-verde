@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.hojaverde.controller.PrincipalController">
+            prefHeight="400.0" prefWidth="600.0">
+
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" styleClass="titulo-seccion" text="Nuevo pedido"/>
+
+    <GridPane hgap="8.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Identificador" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfIdentificador" promptText="P-001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Tipo de pedido" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" onAction="#onTipoSeleccionado" promptText="Elige el tipo"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Comuna" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cbComuna" maxWidth="Infinity" promptText="Elige la comuna" GridPane.columnIndex="1"
+                  GridPane.rowIndex="2"/>
+        <Label text="Dirección de entrega" GridPane.rowIndex="3"/>
+        <TextField fx:id="tfDireccionEntrega" promptText="Dónde se entrega o instala" GridPane.columnIndex="1"
+                   GridPane.rowIndex="3"/>
+        <Label text="Fecha comprometida" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <HBox fx:id="boxPasto" alignment="CENTER_LEFT" managed="false" spacing="10.0" visible="false">
+        <Label text="Metros cuadrados (1 a 500)"/>
+        <TextField fx:id="tfMetros" prefWidth="90.0"/>
+        <CheckBox fx:id="chkPreparacion" text="Con preparación de terreno"/>
+    </HBox>
+    <HBox fx:id="boxArbol" alignment="CENTER_LEFT" managed="false" spacing="10.0" visible="false">
+        <Label text="Altura en metros (0,5 a 6)"/>
+        <TextField fx:id="tfAltura" prefWidth="90.0"/>
+        <CheckBox fx:id="chkPlantacion" text="Plantación incluida"/>
+    </HBox>
+    <HBox fx:id="boxPlanta" alignment="CENTER_LEFT" managed="false" spacing="10.0" visible="false">
+        <Label text="Diámetro de maceta en cm (10 a 60)"/>
+        <TextField fx:id="tfDiametro" prefWidth="90.0"/>
+        <CheckBox fx:id="chkDecorativa" text="Maceta decorativa"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" styleClass="mensaje-error"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="8.0">
+        <Button onAction="#onCancelar" styleClass="boton-secundario" text="Cancelar"/>
+        <Button onAction="#onGuardar" styleClass="boton-principal" text="Guardar"/>
+    </HBox>
+</AnchorPane>
