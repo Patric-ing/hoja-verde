@@ -55,11 +55,11 @@
           <Button onAction="#onEliminarCliente" styleClass="boton-peligro" text="Eliminar cliente" />
         </HBox>
 
-        <TableView fx:id="tablaClients" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
           <columns>
             <TableColumn fx:id="colRut" minWidth="90.0" text="RUT" />
             <TableColumn fx:id="colNombre" minWidth="130.0" text="Nombre" />
-            <TableColumn fx:id="colDirection" minWidth="130.0" text="Direccion" />
+            <TableColumn fx:id="colidentificador" minWidth="130.0" text="Direccion" />
             <TableColumn fx:id="colCandida" minWidth="60.0" prefWidth="70.0" text="Pedido" />
             <TableColumn fx:id="colTotalCliente" minWidth="110.0" text="Total a pagar" />
           </columns>
@@ -73,7 +73,7 @@
         <padding>
           <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
         </padding>
-        <Label fx:id="lblClienteDeselection" styleClass="titular-section" text="Pedidos (selecciona a un cliente)" />
+        <Label fx:id="lblClienteDeseleccion" styleClass="titular-section" text="Pedidos (selecciona a un cliente)" />
 
         <GridPane hgap="8.0" vgap="8.0">
           <columnConstraints>
@@ -87,7 +87,7 @@
           <Label text="Comuna" GridPane.rowIndex="2" />
           <ComboBox fx:id="cbComuna" maxWidth="Infinity" promptText="Elige la comuna" GridPane.columnIndex="1" GridPane.rowIndex="2" />
           <Label text="Direction de entrega" GridPane.rowIndex="3" />
-          <TextField fx:id="tfDirectionEntre" promptText="Dónde se entrega" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+          <TextField fx:id="tfDireccionEntre" promptText="Dónde se entrega" GridPane.columnIndex="1" GridPane.rowIndex="3" />
           <Label text="Fecha comprometida" GridPane.rowIndex="4" />
           <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
         </GridPane>
@@ -116,9 +116,9 @@
 
         <TextField fx:id="txtBuscar" promptText="buscar pedido por identificacion, tipo, cliente o estado" />
 
-        <TableView fx:id="tblpedidos" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tblPedidos" VBox.vgrow="ALWAYS">
           <columns>
-            <TableColumn fx:id="colIdentification" minWidth="80.0" text="Identificacion" />
+            <TableColumn fx:id="colIdentificacion" minWidth="80.0" text="Identificacion" />
             <TableColumn fx:id="colTipo" minWidth="90.0" text="Tipo" />
             <TableColumn fx:id="colCliente" minWidth="120.0" text="Cliente" />
             <TableColumn fx:id="colEstado" minWidth="90.0" text="Estado" />
