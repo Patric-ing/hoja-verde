@@ -1,0 +1,17 @@
+.root { -fx-font-size: 13px; }
+
+.encabezado { -fx-background-color: #135c04; -fx-padding: 14 20 14 20; }
+.titulo-app { -fx-text-fill: rgb(133 6 6 / 0.72); -fx-font-size: 24px; -fx-font-weight: bold; }
+.subtitulo-app { -fx-text-fill: #c8e6c9; -fx-font-size: 13px; }
+
+.titulo-seccion { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1b5e20; }
+
+.boton-principal { -fx-background-color: #154303; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.boton-principal:hover { -fx-background-color: #388e3c; }
+.boton-secundario { -fx-background-color: #e8f5e9; -fx-text-fill: #1b5e20; -fx-cursor: hand; }
+.boton-peligro { -fx-background-color: #ffebee; -fx-text-fill: #b71c1c; -fx-cursor: hand; }
+
+.barra-inferior { -fx-background-color: #f1f8e9; -fx-border-color: #c5e1a5; -fx-border-width: 1 0 0 0; -fx-padding: 8 16 8 16; }
+.total-general { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1b5e20; }
+.mensaje-ok { -fx-text-fill: #2e7d32; }
+.mensaje-error { -fx-text-fill: #c62828; }
