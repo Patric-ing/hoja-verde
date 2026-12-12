@@ -116,9 +116,9 @@
 
         <TextField fx:id="txtBuscar" promptText="buscar pedido por identificacion, tipo, cliente o estado" />
 
-        <TableView fx:id="tblpedidos" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tblPedidos" VBox.vgrow="ALWAYS">
           <columns>
-            <TableColumn fx:id="colIdentification" minWidth="80.0" text="Identificacion" />
+            <TableColumn fx:id="colIdentificador" minWidth="80.0" text="Identificacion" />
             <TableColumn fx:id="colTipo" minWidth="90.0" text="Tipo" />
             <TableColumn fx:id="colCliente" minWidth="120.0" text="Cliente" />
             <TableColumn fx:id="colEstado" minWidth="90.0" text="Estado" />

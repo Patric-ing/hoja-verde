@@ -6,4 +6,5 @@ module org.example.hojaverde {
 
     opens org.example.hojaverde to javafx.fxml;
     exports org.example.hojaverde;
+    opens cl.hojaverde.controller to javafx.fxml;
 }

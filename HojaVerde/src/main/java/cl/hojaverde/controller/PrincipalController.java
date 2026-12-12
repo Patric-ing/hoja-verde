@@ -3,10 +3,24 @@ package cl.hojaverde.controller;
 import cl.hojaverde.model.OrderManager;
 import cl.hojaverde.model.Order;
 import cl.hojaverde.model.Client;
+import cl.hojaverde.model.OrderGrass;
+import cl.hojaverde.model.OrderInsidePlant;
+import cl.hojaverde.model.OrderTree;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ButtonType;
+import javafx.scene.layout.HBox;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import cl.hojaverde.model.Comuna;
 
 public class PrincipalController {
     private OrderManager orderManager;
@@ -14,9 +28,134 @@ public class PrincipalController {
     private Label lblCantidadPedidos;
     @FXML
     private Label lblTotalGeneral;
+    @FXML
+    private TextField tfRut;
+    @FXML
+    private TextField tfNombre;
+    @FXML
+    private TextField tfDireccion;
+    @FXML
+    private TableView<Client> tablaClients;
+    @FXML
+    private TableColumn<Client, String> colRut;
+    @FXML
+    private TableColumn<Client, String> colNombre;
+    @FXML
+    private TableColumn<Client,String> colDirection;
+    @FXML
+    private TableColumn<Client, Integer> colCandida;
+    @FXML
+    private TableColumn<Client, Double> colTotalCliente;
+    @FXML
+    private TableView<Order> tblPedidos;
+    @FXML
+    private TableColumn<Order, String> colIdentificador;
+    @FXML
+    private TableColumn<Order, String> colTipo;
+    @FXML
+    private TableColumn<Order, String> colCliente;
+    @FXML
+    private TableColumn<Order, String> colEstado;
+    @FXML
+    private TableColumn<Order, Double> colPrecio;
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    public void initialize() {
+        colRut.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getRut()));
+
+        colNombre.setCellValueFactory(dato ->  new SimpleStringProperty(dato.getValue().getNombreCompleto()));
+
+        colDirection.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getDireccion()));
+
+        colCandida.setCellValueFactory(dato -> new SimpleObjectProperty<>(dato.getValue().getCantidadPedidos()));
+
+        colTotalCliente.setCellValueFactory(dato -> new SimpleObjectProperty<>(dato.getValue().calcularTotalPedidos()));
+
+        colIdentificador.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getIdentificador()));
+
+        colEstado.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getEstado().name()));
+
+        colTipo.setCellValueFactory(dato -> new SimpleStringProperty(obtenerTipoPedido(dato.getValue())));
+
+        colCliente.setCellValueFactory(dato ->{
+            Client client = obtenerClientePedido(dato.getValue());
+
+            if (client != null) {
+                return new SimpleStringProperty(client.getNombreCompleto());
+            }
+            return new SimpleStringProperty("");
+        });
+        colPrecio.setCellValueFactory(dato -> new SimpleObjectProperty<>(obtenerPrecioPedido(dato.getValue())));
+
+        txtBuscar.textProperty().addListener((observable, anteriorn, nuevo)-> filtrarPedidos());
+
+    }
+
+    private Client obtenerClientePedido(Order order) {
+        for (Client client : orderManager.getClientes()) {
+            if(client.getPedidos().contains(order)){
+                return client;
+            }
+        }
+        return null;
+    }
+
+    private double obtenerPrecioPedido(Order order) {
+        Client client = obtenerClientePedido(order);
+        double precio = order.calcularPrecio();
+
+        if (client != null && client.getCantidadPedidos() >= 3) {
+            precio = precio * 0.90;
+        }
+        return precio;
+    }
+
+    private String obtenerTipoPedido(Order order) {
+        if (order instanceof OrderTree) {
+            return "Arból";
+        }else if (order instanceof  OrderGrass){
+            return "Pasto";
+        }else if (order instanceof OrderInsidePlant){
+            return "Planta de interior";
+        }
+        return "";
+
+    }
+
+    private void actualizarTablas() {
+        tablaClients.getItems().clear();
+
+        for (Client client : orderManager.getClientes()) {
+            tablaClients.getItems().add(client);
+
+        }
+        filtrarPedidos();
+    }
+
+    private void filtrarPedidos(){
+        if(orderManager == null){
+            return;
+        }
+
+        String busqueda = txtBuscar.getText().trim().toLowerCase();
+
+        tblPedidos.getItems().clear();
+
+        for (Client client : orderManager.getClientes()) {
+            for (Order order : client.getPedidos()) {
+
+                if (order.getIdentificador().toLowerCase().contains(busqueda) || client.getNombreCompleto().toLowerCase().contains(busqueda) || client.getRut().contains(busqueda)){
+
+                    tblPedidos.getItems().add(order);
+                }
+            }
+        }
+    }
 
     public void setGestorPedidos(OrderManager orderManager) {
         this.orderManager = orderManager;
+        actualizarTablas();
         actualizarIndicadores();
     }
 
@@ -108,19 +247,70 @@ public class PrincipalController {
         alerta.showAndWait();
     }
 
-        public void onAgregarPedido(ActionEvent actionEvent) {
+    private boolean confirmarEliminacion(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Hoja verde");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+
+        return alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
+    }
+
+
+    public void onAgregarPedido(ActionEvent actionEvent) {
+
+
     }
 
     public void onAvanzarEstado(ActionEvent actionEvent) {
+        Order order = tblPedidos.getSelectionModel().getSelectedItem();
+
+        if(order != null) {
+            avanzarEstadoPedido(order.getIdentificador());
+            actualizarTablas();
+        }else {
+            mostrarError("Debes seleccionar un pedido.");
+        }
     }
 
     public void onEliminarPedido(ActionEvent actionEvent) {
+        Order order = tblPedidos.getSelectionModel().getSelectedItem();
+
+        if(order != null){
+            Client client = obtenerClientePedido(order);
+
+            if (client != null && confirmarEliminacion("¿Deseas eliminar este pedido?")){
+                eliminarPedido(client.getRut(), order.getIdentificador());
+                actualizarTablas();
+            }
+        }else {
+            mostrarError("Debes seleccionar un pedido.");
+        }
+
     }
 
     public void onAgregarCliente(ActionEvent actionEvent) {
+        try {
+            Client client = new Client(tfRut.getText(), tfNombre.getText(), tfDireccion.getText());
+
+            registrarCliente(client);
+            actualizarTablas();
+        }catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+        }
     }
 
     public void onEliminarCliente(ActionEvent actionEvent) {
+        Client client  = tablaClients.getSelectionModel().getSelectedItem();
+
+        if(client != null) {
+            if (confirmarEliminacion("¿Deseas eliminar este cliente y sus pedidos?")){
+                eliminarCliente(client.getRut());
+                actualizarTablas();
+            }
+        }else {
+            mostrarError("Debes seleccionar un cliente.");
+        }
     }
 
     public void onTipoSeleccionado(ActionEvent actionEvent) {
