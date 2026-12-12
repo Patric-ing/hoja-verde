@@ -24,7 +24,7 @@
   <top>
     <VBox spacing="2.0" styleClass="adolescence">
       <Label styleClass="titular-app" text="🌿 HojaVerde" />
-      <Label styleClass="subtitle-app" text="Gestión de clients y redis de áreas verdes" />
+      <Label styleClass="subtitle-app" text="Gestión de clientes y Pedidos de áreas verdes" />
     </VBox>
   </top>
 
@@ -35,7 +35,7 @@
         <padding>
           <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
         </padding>
-        <Label styleClass="titular-section" text="Clients" />
+        <Label styleClass="titular-section" text="Clientes" />
 
         <GridPane hgap="8.0" vgap="8.0">
           <columnConstraints>
@@ -44,10 +44,10 @@
           </columnConstraints>
           <Label text="RUT" GridPane.rowIndex="0" />
           <TextField fx:id="tfRut" promptText="12.345.678-5" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-          <Label text="nombre completo" GridPane.rowIndex="1" />
-          <TextField fx:id="tfNombre" promptText="nombre y apellidos" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+          <Label text="Nombre completo" GridPane.rowIndex="1" />
+          <TextField fx:id="tfNombre" promptText="Apellidos" GridPane.columnIndex="1" GridPane.rowIndex="1" />
           <Label text="Direction" GridPane.rowIndex="2" />
-          <TextField fx:id="tfDirection" promptText="Calle, número, comuna" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+          <TextField fx:id="tfDireccion" promptText="Calle, número, comuna" GridPane.columnIndex="1" GridPane.rowIndex="2" />
         </GridPane>
 
         <HBox spacing="8.0">
@@ -58,10 +58,10 @@
         <TableView fx:id="tablaClients" VBox.vgrow="ALWAYS">
           <columns>
             <TableColumn fx:id="colRut" minWidth="90.0" text="RUT" />
-            <TableColumn fx:id="colNombre" minWidth="130.0" text="nombre" />
-            <TableColumn fx:id="colDirection" minWidth="130.0" text="Direction" />
-            <TableColumn fx:id="colCandida" minWidth="60.0" prefWidth="70.0" text="redis" />
-            <TableColumn fx:id="colTotalCliente" minWidth="110.0" text="Total a pager" />
+            <TableColumn fx:id="colNombre" minWidth="130.0" text="Nombre" />
+            <TableColumn fx:id="colDirection" minWidth="130.0" text="Direccion" />
+            <TableColumn fx:id="colCandida" minWidth="60.0" prefWidth="70.0" text="Pedido" />
+            <TableColumn fx:id="colTotalCliente" minWidth="110.0" text="Total a pagar" />
           </columns>
           <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -73,54 +73,54 @@
         <padding>
           <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
         </padding>
-        <Label fx:id="lblClienteDeselection" styleClass="titular-section" text="redis (selection un cliente)" />
+        <Label fx:id="lblClienteDeselection" styleClass="titular-section" text="Pedidos (selecciona a un cliente)" />
 
         <GridPane hgap="8.0" vgap="8.0">
           <columnConstraints>
             <ColumnConstraints minWidth="130.0" />
             <ColumnConstraints hgrow="ALWAYS" />
           </columnConstraints>
-          <Label text="Identification" GridPane.rowIndex="0" />
-          <TextField fx:id="tfIdentification" promptText="P-001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-          <Label text="tipo de pend" GridPane.rowIndex="1" />
+          <Label text="Identificacion" GridPane.rowIndex="0" />
+          <TextField fx:id="tfIdentificacion" promptText="P-001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+          <Label text="Tipo de pedido" GridPane.rowIndex="1" />
           <ComboBox fx:id="cbTipo" maxWidth="Infinity" onAction="#onTipoSeleccionado" promptText="Elige el tipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
           <Label text="Comuna" GridPane.rowIndex="2" />
           <ComboBox fx:id="cbComuna" maxWidth="Infinity" promptText="Elige la comuna" GridPane.columnIndex="1" GridPane.rowIndex="2" />
           <Label text="Direction de entrega" GridPane.rowIndex="3" />
-          <TextField fx:id="tfDirectionEntre" promptText="Dónde se entrega o install" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-          <Label text="Fecha compromiser" GridPane.rowIndex="4" />
+          <TextField fx:id="tfDirectionEntre" promptText="Dónde se entrega" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+          <Label text="Fecha comprometida" GridPane.rowIndex="4" />
           <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
         </GridPane>
 
         <HBox fx:id="boxPasto" alignment="CENTER_LEFT" managed="false" spacing="10.0" visible="false">
-          <Label text="Metros dorados (1 a 500)" />
+          <Label text="Metros cuadrados (1 a 500)" />
           <TextField fx:id="tfMetros" prefWidth="90.0" />
-          <CheckBox fx:id="chkPreparation" text="Con preparation de terreno" />
+          <CheckBox fx:id="chkPreparacion" text="Con preparacion de terreno" />
         </HBox>
         <HBox fx:id="boxArbol" alignment="CENTER_LEFT" managed="false" spacing="10.0" visible="false">
-          <Label text="Altera en metros (0,5 a 6)" />
-          <TextField fx:id="tfAltera" prefWidth="90.0" />
-          <CheckBox fx:id="chkPlantation" text="Laplacian include" />
+          <Label text="Altura en metros (0,5 a 6)" />
+          <TextField fx:id="tfAltura" prefWidth="90.0" />
+          <CheckBox fx:id="chkPlantacion" text="La plantacion" />
         </HBox>
         <HBox fx:id="boxPlanta" alignment="CENTER_LEFT" managed="false" spacing="10.0" visible="false">
-          <Label text="Metrodome de maceta en cm (10 a 60)" />
+          <Label text="Metros de maceta en cm (10 a 60)" />
           <TextField fx:id="tfDiameter" prefWidth="90.0" />
-          <CheckBox fx:id="chkDecorative" text="Maceta decorative" />
+          <CheckBox fx:id="chkDecorativa" text="Maceta decorativa" />
         </HBox>
 
         <HBox spacing="8.0">
-          <Button onAction="#onAgregarPedido" styleClass="boton-principal" text="Agregar pend" />
-          <Button onAction="#onAvanzarEstado" styleClass="boton-secondarily" text="Caravan estado" />
-          <Button onAction="#onEliminarPedido" styleClass="boton-peligro" text="Eliminar pend" />
+          <Button onAction="#onAgregarPedido" styleClass="boton-principal" text="Agregar pedido" />
+          <Button onAction="#onAvanzarEstado" styleClass="boton-secondarily" text="Cambiar estado" />
+          <Button onAction="#onEliminarPedido" styleClass="boton-peligro" text="Eliminar pedido" />
         </HBox>
 
-        <TextField fx:id="txtBuscar" promptText="buscar pend por identification, tipo, cliente o estado" />
+        <TextField fx:id="txtBuscar" promptText="buscar pedido por identificacion, tipo, cliente o estado" />
 
-        <TableView fx:id="tblredis" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tblpedidos" VBox.vgrow="ALWAYS">
           <columns>
-            <TableColumn fx:id="colIdentification" minWidth="80.0" text="Identification" />
-            <TableColumn fx:id="colTipo" minWidth="90.0" text="tipo" />
-            <TableColumn fx:id="colCliente" minWidth="120.0" text="cliente" />
+            <TableColumn fx:id="colIdentification" minWidth="80.0" text="Identificacion" />
+            <TableColumn fx:id="colTipo" minWidth="90.0" text="Tipo" />
+            <TableColumn fx:id="colCliente" minWidth="120.0" text="Cliente" />
             <TableColumn fx:id="colEstado" minWidth="90.0" text="Estado" />
             <TableColumn fx:id="colPrecio" minWidth="90.0" text="Precio" />
           </columns>
@@ -135,7 +135,7 @@
   <bottom>
     <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="barra-inferior">
       <Label fx:id="lblMensaje" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-      <Label fx:id="lblCantidadPedidos" text="redis: 0" />
+      <Label fx:id="lblCantidadPedidos" text="Pedidos: 0" />
       <Label fx:id="lblTotalGeneral" styleClass="total-general" text="Total general: $0" />
     </HBox>
   </bottom>
