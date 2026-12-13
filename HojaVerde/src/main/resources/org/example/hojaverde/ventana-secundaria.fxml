@@ -40,7 +40,7 @@
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="Identificador" GridPane.rowIndex="0"/>
-        <TextField fx:id="tfIdentificador" promptText="HV1-00001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfIdentificador" promptText="HV1-001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
         <Label text="Tipo de pedido" GridPane.rowIndex="1"/>
         <ComboBox fx:id="cbTipo" maxWidth="Infinity" onAction="#onTipoSeleccionado" promptText="Elige el tipo"
                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
