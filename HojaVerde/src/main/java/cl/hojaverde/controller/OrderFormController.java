@@ -1,6 +1,8 @@
 package cl.hojaverde.controller;
 
 import cl.hojaverde.model.*;
+import cl.hojaverde.repository.Repository;
+import java.sql.SQLException;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
@@ -12,6 +14,7 @@ public class OrderFormController {
     private OrderManager orderManager;
     private Client client;
     private Order pedidoEditar;
+    private Repository repository;
 
     @FXML
     private Label lblTitulo;
@@ -60,6 +63,9 @@ public class OrderFormController {
         this.orderManager = orderManager;
         this.client = client;
     }
+    public void setRepository(Repository repository) {
+        this.repository = repository;
+    }
 
     @FXML
     public void initialize(){
@@ -74,14 +80,15 @@ public class OrderFormController {
 
     }
     @FXML
-    public void onGuardar(ActionEvent actionEvent){
+    public void onGuardar(ActionEvent actionEvent) {
         try {
             String identificador = tfIdentificador.getText();
             String tipo = cbTipo.getValue();
             Comuna comuna = cbComuna.getValue();
             String direccion = tfDireccionEntrega.getText();
-            if (orderManager == null) {
-                lblMensaje.setText("No se encontro el gestor de pedidos.");
+
+            if (orderManager == null || repository == null) {
+                lblMensaje.setText("No se encontró el gestor o Repository.");
                 return;
             }
 
@@ -89,44 +96,83 @@ public class OrderFormController {
                 lblMensaje.setText("Debes seleccionar un cliente.");
                 return;
             }
+
             Order order;
-            if ("Árbol".equals(tipo)){
-                order = new OrderTree(identificador, comuna, direccion, dpFecha.getValue(), Double.parseDouble(tfAltura.getText()), chkPlantacion.isSelected());
-                    }else if ("Planta de interior".equals(tipo)){
-                     order = new OrderInsidePlant(identificador, comuna, direccion, dpFecha.getValue(), Double.parseDouble(tfDiametro.getText()), chkDecorativa.isSelected());
-                }else if ("Pasto".equals(tipo)){
-                order = new OrderGrass(identificador, comuna, direccion, dpFecha.getValue(), Double.parseDouble(tfMetros.getText()), chkPreparacion.isSelected());
-            }else {
+
+            if ("Árbol".equals(tipo)) {
+                order = new OrderTree(identificador, comuna, direccion,
+                        dpFecha.getValue(),
+                        Double.parseDouble(tfAltura.getText()),
+                        chkPlantacion.isSelected());
+
+            } else if ("Planta de interior".equals(tipo)) {
+                order = new OrderInsidePlant(identificador, comuna, direccion,
+                        dpFecha.getValue(),
+                        Double.parseDouble(tfDiametro.getText()),
+                        chkDecorativa.isSelected());
+
+            } else if ("Pasto".equals(tipo)) {
+                order = new OrderGrass(identificador, comuna, direccion,
+                        dpFecha.getValue(),
+                        Double.parseDouble(tfMetros.getText()),
+                        chkPreparacion.isSelected());
+
+            } else {
                 lblMensaje.setText("Debes seleccionar un tipo de pedido.");
                 return;
             }
-            if (pedidoEditar != null){
+
+            if (pedidoEditar != null) {
+                repository.modificarPedido(order);
                 modificarPedido(order);
                 onCancelar(actionEvent);
                 return;
             }
-            if (chkNuevoCliente.isSelected()){
-                if(orderManager.buscarPedidoPorIdentificador(identificador) != null){
-                    lblMensaje.setText("Este pedido ya está registrado.");
+
+            if (orderManager.buscarPedidoPorIdentificador(identificador) != null) {
+                lblMensaje.setText("Este pedido ya está registrado.");
+                return;
+            }
+
+            if (chkNuevoCliente.isSelected()) {
+
+                Client nuevoCliente = new Client(
+                        tfRutCliente.getText(),
+                        tfNombreCliente.getText(),
+                        tfDireccionCliente.getText());
+
+                if (orderManager.buscarClientePorRut(nuevoCliente.getRut()) != null) {
+                    lblMensaje.setText("Ese RUT ya está registrado.");
                     return;
                 }
 
-                Client nuevoCliente = new Client(tfRutCliente.getText(),tfNombreCliente.getText(),tfDireccionCliente.getText());
+                repository.agregarCliente(nuevoCliente);
                 orderManager.agregarCliente(nuevoCliente);
                 client = nuevoCliente;
+                chkNuevoCliente.setSelected(false);
+                onNuevoCliente(actionEvent);
             }
 
-            if (orderManager.agregarPedidoCliente(client.getRut(), order)){
-                onCancelar(actionEvent);
-            }else{
+            if (orderManager.buscarClientePorRut(client.getRut()) == null) {
                 lblMensaje.setText("Cliente no encontrado.");
+                return;
             }
-        }catch (NumberFormatException e) {
-            lblMensaje.setText("El número ingresado debe ser válido.");
-        }catch (IllegalArgumentException e) {
-            lblMensaje.setText(e.getMessage());
-        }
 
+            repository.agregarPedido(order, client.getRut());
+
+            if (orderManager.agregarPedidoCliente(client.getRut(), order)) {
+                onCancelar(actionEvent);
+            }
+
+        } catch (NumberFormatException e) {
+            lblMensaje.setText("El número ingresado debe ser válido.");
+
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText(e.getMessage());
+
+        } catch (SQLException e) {
+            lblMensaje.setText("Error en MySQL: " + e.getMessage());
+        }
     }
     @FXML
     public void onTipoSeleccionado(ActionEvent actionEvent){

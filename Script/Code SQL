@@ -121,19 +121,19 @@ INSERT INTO cliente (rut, nombre_completo, direccion) VALUES
     ('15.111.222-3', 'Carla Muñoz Vera',     'Príncipe de Gales 890, La Reina');
 
 INSERT INTO pedido (identificador, rut_cliente, tipo, id_comuna, direccion_entrega, fecha_comprometida, id_estado) VALUES
-    ('P-001', '12.345.678-5', 'PASTO',           3, 'Av. Grecia 1234, Ñuñoa',            '2026-12-20', 2),
-    ('P-002', '12.345.678-5', 'ARBOL',           3, 'Av. Grecia 1234, Ñuñoa',            '2026-12-22', 1),
-    ('P-003', '12.345.678-5', 'PLANTA_INTERIOR', 3, 'Av. Grecia 1234, Ñuñoa',            '2026-12-23', 1),
-    ('P-004', '9.876.543-2',  'PASTO',           1, 'Los Presidentes 5678, Peñalolén',   '2026-12-28', 3),
-    ('P-005', '15.111.222-3', 'ARBOL',           2, 'Príncipe de Gales 890, La Reina',   '2027-01-05', 4);
+    ('HV3-00001', '12.345.678-5', 'PASTO',           3, 'Av. Grecia 1234, Ñuñoa',            '2026-12-20', 2),
+    ('HV1-00002', '12.345.678-5', 'ARBOL',           3, 'Av. Grecia 1234, Ñuñoa',            '2026-12-22', 1),
+    ('HV2-00003', '12.345.678-5', 'PLANTA_INTERIOR', 3, 'Av. Grecia 1234, Ñuñoa',            '2026-12-23', 1),
+    ('HV3-00004', '9.876.543-2',  'PASTO',           1, 'Los Presidentes 5678, Peñalolén',   '2026-12-28', 3),
+    ('HV1-00005', '15.111.222-3', 'ARBOL',           2, 'Príncipe de Gales 890, La Reina',   '2027-01-05', 4);
 
 INSERT INTO pedido_pasto (identificador, metros_cuadrados, preparacion_terreno) VALUES
-    ('P-001', 40, TRUE),
-    ('P-004', 120, FALSE);
+    ('HV3-00001', 40, TRUE),
+    ('HV3-00004', 120, FALSE);
 
 INSERT INTO pedido_arbol (identificador, altura, plantacion_incluida) VALUES
-    ('P-002', 2.5, TRUE),
-    ('P-005', 4.0, FALSE);
+    ('HV1-00002', 2.5, TRUE),
+    ('HV1-00005', 4.0, FALSE);
 
 INSERT INTO pedido_planta_interior (identificador, diametro_maceta, maceta_decorativa) VALUES
-    ('P-003', 30, TRUE);
+    ('HV2-00003', 30, TRUE);

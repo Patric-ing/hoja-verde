@@ -1,12 +1,8 @@
 package cl.hojaverde.controller;
 
-import cl.hojaverde.model.OrderManager;
-import cl.hojaverde.model.Order;
-import cl.hojaverde.model.Client;
-import cl.hojaverde.model.OrderGrass;
-import cl.hojaverde.model.OrderInsidePlant;
-import cl.hojaverde.model.OrderTree;
+import cl.hojaverde.model.*;
 import cl.hojaverde.repository.Repository;
+import cl.hojaverde.model.OrderState;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -27,7 +23,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import java.io.IOException;
 import java.sql.SQLException;
-import cl.hojaverde.model.Comuna;
 
 public class PrincipalController {
     private OrderManager orderManager;
@@ -221,22 +216,26 @@ public class PrincipalController {
     }
 
     public boolean avanzarEstadoPedido(String identificador) {
-        boolean actualizado = orderManager.avanzarEstadoPedido(identificador);
+        Order order = orderManager.buscarPedidoPorIdentificador(identificador);
 
-        if (actualizado) {
-            actualizarIndicadores();
-        } else {
+        if (order == null || order.getEstado() == OrderState.INSTALADO) {
             mostrarError("El pedido no existe o ya esta instalado.");
+            return false;
         }
-        return actualizado;
-    }
-
-    public void registrarCliente(Client client) {
+        OrderState siguiente = switch (order.getEstado()) {
+            case SOLICITADO -> OrderState.PREPARADO;
+            case PREPARADO -> OrderState.DESPACHADO;
+            case DESPACHADO -> OrderState.INSTALADO;
+            case INSTALADO -> OrderState.INSTALADO;
+        };
         try {
-            orderManager.agregarCliente(client);
+            repository.actualizarEstadoPedido(identificador, siguiente);
+            orderManager.avanzarEstadoPedido(identificador);
             actualizarIndicadores();
-        } catch (IllegalArgumentException e) {
-            mostrarError(e.getMessage());
+            return true;
+        }catch (SQLException e) {
+            mostrarError("Error al cambiar el estado: " + e.getMessage());
+            return false;
         }
     }
 
@@ -280,6 +279,7 @@ public class PrincipalController {
 
             OrderFormController controller = loader.getController();
             controller.setDatos(orderManager,  client);
+            controller.setRepository(repository);
 
             Stage ventana = new Stage();
             ventana.setTitle("Nuevo pedido.");
@@ -312,8 +312,14 @@ public class PrincipalController {
             Client client = obtenerClientePedido(order);
 
             if (client != null && confirmarEliminacion("¿Deseas eliminar este pedido?")){
-                eliminarPedido(client.getRut(), order.getIdentificador());
-                actualizarTablas();
+                try{
+                    repository.eliminarPedido(order.getIdentificador());
+                    eliminarPedido(client.getRut(), order.getIdentificador());
+                    actualizarTablas();
+                    actualizarIndicadores();
+                }catch (SQLException e) {
+                    mostrarError("Error al eliminar el pedido: " + e.getMessage());
+                }
             }
         }else {
             mostrarError("Debes seleccionar un pedido.");
@@ -347,8 +353,14 @@ public class PrincipalController {
 
         if(client != null) {
             if (confirmarEliminacion("¿Deseas eliminar este cliente y sus pedidos?")){
-                eliminarCliente(client.getRut());
-                actualizarTablas();
+                try {
+                    repository.eliminarCliente(client.getRut());
+                    eliminarCliente(client.getRut());
+                    actualizarTablas();
+                    actualizarIndicadores();
+                }catch (SQLException e){
+                    mostrarError("Error al eliminar al cliente: " + e.getMessage());
+                }
             }
         }else {
             mostrarError("Debes seleccionar un cliente.");
@@ -381,6 +393,7 @@ public class PrincipalController {
             OrderFormController controller = loader.getController();
 
             controller.setDatos(orderManager, client);
+            controller.setRepository(repository);
             controller.cargarPedido(order);
 
             Stage ventana = new Stage();
