@@ -38,4 +38,13 @@ public class OrderTree extends Order implements Install {
     public boolean isPlantacionIncluida() {
         return plantacionIncluida;
     }
+    public void setAltura(double altura) {
+        if(altura < 0.5 || altura > 6) {
+            throw new IllegalArgumentException("La altura debe ser entre 0.5 y 6 metros.");
+        }
+        this.altura = altura;
+    }
+    public void setPlantacionIncluida(boolean plantacionIncluida) {
+        this.plantacionIncluida = plantacionIncluida;
+    }
 }

@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 public class OrderFormController {
     private OrderManager orderManager;
     private Client client;
+    private Order pedidoEditar;
 
     @FXML
     private Label lblTitulo;
@@ -128,4 +129,39 @@ public class OrderFormController {
         }
 
     }
+    @FXML void cargarPedido(Order order) {
+        this.pedidoEditar = order;
+
+        lblTitulo.setText("Editar pedido.");
+
+        tfIdentificador.setText(order.getIdentificador());
+        tfIdentificador.setEditable(false);
+
+        cbComuna.setValue(order.getComuna());
+        tfDireccionEntrega.setText(order.getDireccionEntrega());
+        dpFecha.setValue(order.getFechaComprometida());
+
+        if (order instanceof OrderTree){
+            OrderTree tree = (OrderTree) order;
+
+            cbTipo.setValue("Árbol");
+            tfAltura.setText(String.valueOf(tree.getAltura()));
+            chkPlantacion.setSelected(tree.isPlantacionIncluida());
+
+        }else if (order instanceof OrderGrass) {
+            OrderGrass grass = (OrderGrass) order;
+
+            cbTipo.setValue("Pasto");
+            tfMetros.setText(String.valueOf(grass.getMetrosCuadrados()));
+            chkPreparacion.setSelected(grass.isPreparacionTerreno());
+        }else if (order instanceof OrderInsidePlant){
+            OrderInsidePlant plant = (OrderInsidePlant) order;
+
+            cbTipo.setValue("Planta de interior");
+            tfDiametro.setText(String.valueOf(plant.getDiametroMaceta()));
+            chkDecorativa.setSelected(plant.isMacetaDecorativa());
+        }
+        cbTipo.setDisable(true);
+    }
+
 }

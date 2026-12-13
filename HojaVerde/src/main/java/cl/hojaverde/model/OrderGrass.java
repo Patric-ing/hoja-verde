@@ -38,4 +38,13 @@ public class OrderGrass extends Order implements Install {
     public boolean isPreparacionTerreno() {
         return preparacionTerreno;
     }
+    public void setMetrosCuadrados(double metrosCuadrados) {
+        if (metrosCuadrados < 1 || metrosCuadrados > 500){
+            throw new IllegalArgumentException("Los metros cuadrados deben estar entre 1 y 500.");
+        }
+        this.metrosCuadrados = metrosCuadrados;
+    }
+    public void setPreparacionTerreno(boolean preparacionTerreno) {
+        this.preparacionTerreno = preparacionTerreno;
+    }
 }
