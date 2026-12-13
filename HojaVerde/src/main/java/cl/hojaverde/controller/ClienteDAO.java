@@ -12,7 +12,7 @@ public class ClienteDAO {
 
     private final PedidoDAO pedidoDAO = new PedidoDAO();
 
-    public void insertar(cl.hojaverde.controller.ClienteDAO c) throws SQLException {
+    public void insertar(Client c) throws SQLException {
         String sql = "INSERT INTO cliente (rut, nombre_completo, direccion) VALUES (?,?,?)";
         try (Connection con = Conexion.conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, c.getRut());
@@ -20,18 +20,6 @@ public class ClienteDAO {
             ps.setString(3, c.getDireccion());
             ps.executeUpdate();
         }
-    }
-
-    private String getDireccion() {
-        return "";
-    }
-
-    private String getNombreCompleto() {
-        return "";
-    }
-
-    String getRut() {
-        return "";
     }
 
     /** Borra el cliente y, por la relación, también sus pedidos. */
