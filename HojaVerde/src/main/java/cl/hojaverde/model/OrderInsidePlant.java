@@ -35,4 +35,13 @@ public class OrderInsidePlant extends Order {
     public boolean isMacetaDecorativa() {
         return macetaDecorativa;
     }
+    public void setDiametroMaceta(double diametroMaceta) {
+        if (diametroMaceta < 10 || diametroMaceta > 60 ) {
+            throw new IllegalArgumentException("El diámetro debe estar entre 10 y 60 centímetros.");
+        }
+        this.diametroMaceta = diametroMaceta;
+    }
+    public void setMacetaDecorativa(boolean macetaDecorativa) {
+        this.macetaDecorativa = macetaDecorativa;
+    }
 }

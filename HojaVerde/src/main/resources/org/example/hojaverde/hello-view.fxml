@@ -110,6 +110,7 @@
 
         <HBox spacing="8.0">
           <Button onAction="#onAgregarPedido" styleClass="boton-principal" text="Agregar pedido" />
+          <Button onAction="#onEditarPedido" styleClass="boton-secundario" text="Editar pedido" />
           <Button onAction="#onAvanzarEstado" styleClass="boton-secondarily" text="Cambiar estado" />
           <Button onAction="#onEliminarPedido" styleClass="boton-peligro" text="Eliminar pedido" />
         </HBox>

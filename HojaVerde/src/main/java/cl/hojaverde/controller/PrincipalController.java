@@ -350,5 +350,37 @@ public class PrincipalController {
 
     public void onGuardar(ActionEvent actionEvent) {
     }
+
+    @FXML
+    public void onEditarPedido(ActionEvent actionEvent) {
+        Order order = tblPedidos.getSelectionModel().getSelectedItem();
+
+        if (order == null) {
+            mostrarError("Debes seleccionar un pedido.");
+            return;
+        }
+        Client client = obtenerClientePedido(order);
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/hojaverde/ventana-secundaria.fxml"));
+
+            Scene scene = new Scene(loader.load());
+            OrderFormController controller = loader.getController();
+
+            controller.setDatos(orderManager, client);
+            controller.cargarPedido(order);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Editar pedido");
+            ventana.setScene(scene);
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+
+            actualizarTablas();
+            actualizarIndicadores();
+        }catch (IOException e){
+            mostrarError("No se pudo abrir la ventana de edición.");
+        }
+    }
 }
 
