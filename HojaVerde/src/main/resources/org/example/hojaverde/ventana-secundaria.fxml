@@ -7,10 +7,13 @@
 <?import javafx.scene.layout.*?>
 
 <?import javafx.geometry.Insets?>
-<AnchorPane xmlns="http://javafx.com/javafx"
+<VBox       xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="cl.hojaverde.controller.PrincipalController">
-            prefHeight="400.0" prefWidth="600.0">
+            fx:controller="cl.hojaverde.controller.OrderFormController"
+            prefHeight="400.0" prefWidth="600.0"
+            spacing="12.0"
+            stylesheets="@estilo.css">
+
 
     <padding>
         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
@@ -24,7 +27,7 @@
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="Identificador" GridPane.rowIndex="0"/>
-        <TextField fx:id="tfIdentificador" promptText="P-001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <TextField fx:id="tfIdentificador" promptText="HV1-00001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
         <Label text="Tipo de pedido" GridPane.rowIndex="1"/>
         <ComboBox fx:id="cbTipo" maxWidth="Infinity" onAction="#onTipoSeleccionado" promptText="Elige el tipo"
                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
@@ -60,4 +63,4 @@
         <Button onAction="#onCancelar" styleClass="boton-secundario" text="Cancelar"/>
         <Button onAction="#onGuardar" styleClass="boton-principal" text="Guardar"/>
     </HBox>
-</AnchorPane>
+</VBox>

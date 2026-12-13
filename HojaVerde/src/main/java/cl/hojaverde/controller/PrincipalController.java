@@ -8,6 +8,8 @@ import cl.hojaverde.model.OrderInsidePlant;
 import cl.hojaverde.model.OrderTree;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
@@ -18,8 +20,11 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import java.io.IOException;
 import cl.hojaverde.model.Comuna;
 
 public class PrincipalController {
@@ -113,7 +118,7 @@ public class PrincipalController {
 
     private String obtenerTipoPedido(Order order) {
         if (order instanceof OrderTree) {
-            return "Arból";
+            return "Árbol";
         }else if (order instanceof  OrderGrass){
             return "Pasto";
         }else if (order instanceof OrderInsidePlant){
@@ -258,8 +263,32 @@ public class PrincipalController {
 
 
     public void onAgregarPedido(ActionEvent actionEvent) {
+        Client client = tablaClients.getSelectionModel().getSelectedItem();
 
+        if (client  == null) {
+            mostrarError("Debes seleccionar un cliente.");
+            return;
+        }
 
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/hojaverde/ventana-secundaria.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            OrderFormController controller = loader.getController();
+            controller.setDatos(orderManager,  client);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Nuevo pedido.");
+            ventana.setScene(scene);
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+
+            actualizarTablas();
+            actualizarIndicadores();
+        }catch(IOException e){
+            mostrarError("No se pudo abrir el formulario.");
+        }
     }
 
     public void onAvanzarEstado(ActionEvent actionEvent) {
