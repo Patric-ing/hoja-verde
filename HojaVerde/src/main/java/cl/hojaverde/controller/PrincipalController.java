@@ -315,5 +315,11 @@ public class PrincipalController {
 
     public void onTipoSeleccionado(ActionEvent actionEvent) {
     }
+
+    public void onCancelar(ActionEvent actionEvent) {
+    }
+
+    public void onGuardar(ActionEvent actionEvent) {
+    }
 }
 

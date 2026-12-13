@@ -45,7 +45,7 @@
           <Label text="RUT" GridPane.rowIndex="0" />
           <TextField fx:id="tfRut" promptText="12.345.678-5" GridPane.columnIndex="1" GridPane.rowIndex="0" />
           <Label text="Nombre completo" GridPane.rowIndex="1" />
-          <TextField fx:id="tfNombre" promptText="Apellidos" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+          <TextField fx:id="tfNombre" promptText="Nombre Completo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
           <Label text="Direction" GridPane.rowIndex="2" />
           <TextField fx:id="tfDireccion" promptText="Calle, número, comuna" GridPane.columnIndex="1" GridPane.rowIndex="2" />
         </GridPane>
@@ -73,7 +73,7 @@
         <padding>
           <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
         </padding>
-        <Label fx:id="lblClienteDeselection" styleClass="titular-section" text="Pedidos (selecciona a un cliente)" />
+        <Label fx:id="lblClienteDeseleccion" styleClass="titular-section" text="Pedidos (selecciona a un cliente)" />
 
         <GridPane hgap="8.0" vgap="8.0">
           <columnConstraints>
@@ -87,7 +87,7 @@
           <Label text="Comuna" GridPane.rowIndex="2" />
           <ComboBox fx:id="cbComuna" maxWidth="Infinity" promptText="Elige la comuna" GridPane.columnIndex="1" GridPane.rowIndex="2" />
           <Label text="Direction de entrega" GridPane.rowIndex="3" />
-          <TextField fx:id="tfDirectionEntre" promptText="Dónde se entrega" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+          <TextField fx:id="tfDireccionEntre" promptText="Dónde se entrega" GridPane.columnIndex="1" GridPane.rowIndex="3" />
           <Label text="Fecha comprometida" GridPane.rowIndex="4" />
           <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
         </GridPane>
