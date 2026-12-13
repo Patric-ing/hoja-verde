@@ -8,7 +8,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClienteDAO {
+public class ClienteDAO implements IClienteDAO {
 
     private final PedidoDAO pedidoDAO = new PedidoDAO();
 

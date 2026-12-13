@@ -1,6 +1,8 @@
 package cl.hojaverde.repository;
 
 import cl.hojaverde.controller.ClienteDAO;
+import cl.hojaverde.controller.IClienteDAO;
+import cl.hojaverde.controller.IPedidoDAO;
 import cl.hojaverde.controller.PedidoDAO;
 import cl.hojaverde.model.Client;
 import cl.hojaverde.model.Order;
@@ -10,8 +12,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class Repository {
-    private final ClienteDAO clienteDAO = new ClienteDAO();
-    private final PedidoDAO pedidoDAO = new PedidoDAO();
+    private final IClienteDAO clienteDAO = new ClienteDAO();
+    private final IPedidoDAO pedidoDAO = new PedidoDAO();
 
     public void agregarCliente (Client client) throws SQLException{
         clienteDAO.insertar(client);

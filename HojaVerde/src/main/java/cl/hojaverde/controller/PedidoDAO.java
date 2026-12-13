@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PedidoDAO {
+public class PedidoDAO implements IPedidoDAO {
 
     public void insertar(Order o, String rutCliente) throws SQLException {
 
