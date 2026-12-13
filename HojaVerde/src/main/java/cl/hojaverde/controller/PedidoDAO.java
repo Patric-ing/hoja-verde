@@ -26,6 +26,22 @@ public class PedidoDAO {
             ps.executeUpdate();
         }
     }
+    public void modificar(Order o) throws SQLException{
+        String sql = "UPDATE pedido SET comuna = ?," + "direccion_entrega = ?, fecha_comprometida = ?, " + "medida = ?, opcion = ? WHERE identificador = ?";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement ps = con.prepareStatement(sql)){
+
+            ps.setString(1, o.getComuna().name());
+            ps.setString(2, o.getDireccionEntrega());
+            ps.setDate(3, Date.valueOf(o.getFechaComprometida()));
+            ps.setDouble(4, medidaDe(o));
+            ps.setBoolean(5, opcionDe(o));
+            ps.setString(6, o.getIdentificador());
+
+            ps.executeUpdate();
+        }
+    }
 
     public void actualizarEstado(String identificador, OrderState estado) throws SQLException {
         try (Connection con = Conexion.conectar();

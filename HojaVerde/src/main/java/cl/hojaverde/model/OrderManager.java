@@ -19,6 +19,11 @@ public class OrderManager {
         }
         clients.add(client);
     }
+
+    public void agregarCliente(String rut, String nombre, String direccion) {
+        Client client = new Client(rut, nombre, direccion);
+        agregarCliente(client);
+    }
     public Client buscarClientePorRut(String rut) {
         for (Client client : clients) {
             if (client.getRut().equals(rut)) {

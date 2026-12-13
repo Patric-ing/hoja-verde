@@ -317,11 +317,11 @@ public class PrincipalController {
 
     public void onAgregarCliente(ActionEvent actionEvent) {
         try {
-            Client client = new Client(tfRut.getText(), tfNombre.getText(), tfDireccion.getText());
+            orderManager.agregarCliente(tfRut.getText(), tfNombre.getText(), tfDireccion.getText());
 
-            registrarCliente(client);
             actualizarTablas();
-        }catch (IllegalArgumentException e) {
+            actualizarIndicadores();
+        }catch (IllegalArgumentException e){
             mostrarError(e.getMessage());
         }
     }
