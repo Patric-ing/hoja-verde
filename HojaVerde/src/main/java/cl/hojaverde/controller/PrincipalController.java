@@ -265,10 +265,7 @@ public class PrincipalController {
     public void onAgregarPedido(ActionEvent actionEvent) {
         Client client = tablaClients.getSelectionModel().getSelectedItem();
 
-        if (client  == null) {
-            mostrarError("Debes seleccionar un cliente.");
-            return;
-        }
+
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/hojaverde/ventana-secundaria.fxml"));

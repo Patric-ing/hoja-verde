@@ -15,6 +15,9 @@ public abstract class Order {
         if (identificador == null || identificador.isBlank()){
             throw new IllegalArgumentException("El identificador no puede estar vacío.");
         }
+        if (!identificador.matches("HV[1-3]-[0-9]{5}")){
+            throw new IllegalArgumentException("El identificador debe tener el mismo formato HVX-00000.");
+        }
         if (comuna == null) {
             throw new IllegalArgumentException("Debes seleccionar una comuna.");
         }

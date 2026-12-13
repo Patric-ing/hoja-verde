@@ -10,7 +10,9 @@ public class OrderInsidePlant extends Order {
     public OrderInsidePlant(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double diametroMaceta, boolean macetaDecorativa) {
 
         super(identificador, comuna, direccionEntrega, fechaComprometida);
-
+        if(!identificador.startsWith("HV2-")) {
+            throw new IllegalArgumentException("El identificador de la planta de interior debe empezar con HV2.");
+        }
         if(diametroMaceta < 10 || diametroMaceta > 60) {
             throw new IllegalArgumentException("El diámetro debe estar entre 10 y 60 centímetros");
         }

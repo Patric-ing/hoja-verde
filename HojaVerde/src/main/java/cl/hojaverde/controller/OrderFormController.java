@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class OrderFormController {
@@ -44,6 +45,16 @@ public class OrderFormController {
     private CheckBox chkPlantacion;
     @FXML
     private CheckBox chkDecorativa;
+    @FXML
+    private CheckBox chkNuevoCliente;
+    @FXML
+    private VBox boxNuevoCliente;
+    @FXML
+    private TextField tfRutCliente;
+    @FXML
+    private TextField tfNombreCliente;
+    @FXML
+    private TextField tfDireccionCliente;
 
     public void setDatos(OrderManager orderManager, Client client){
         this.orderManager = orderManager;
@@ -69,8 +80,12 @@ public class OrderFormController {
             String tipo = cbTipo.getValue();
             Comuna comuna = cbComuna.getValue();
             String direccion = tfDireccionEntrega.getText();
+            if (orderManager == null) {
+                lblMensaje.setText("No se encontro el gestor de pedidos.");
+                return;
+            }
 
-            if (client == null || orderManager == null) {
+            if (client == null && !chkNuevoCliente.isSelected()) {
                 lblMensaje.setText("Debes seleccionar un cliente.");
                 return;
             }
@@ -84,6 +99,21 @@ public class OrderFormController {
             }else {
                 lblMensaje.setText("Debes seleccionar un tipo de pedido.");
                 return;
+            }
+            if (pedidoEditar != null){
+                modificarPedido(order);
+                onCancelar(actionEvent);
+                return;
+            }
+            if (chkNuevoCliente.isSelected()){
+                if(orderManager.buscarPedidoPorIdentificador(identificador) != null){
+                    lblMensaje.setText("Este pedido ya está registrado.");
+                    return;
+                }
+
+                Client nuevoCliente = new Client(tfRutCliente.getText(),tfNombreCliente.getText(),tfDireccionCliente.getText());
+                orderManager.agregarCliente(nuevoCliente);
+                client = nuevoCliente;
             }
 
             if (orderManager.agregarPedidoCliente(client.getRut(), order)){
@@ -123,7 +153,13 @@ public class OrderFormController {
         }
 
     }
-    @FXML void cargarPedido(Order order) {
+    @FXML public void onNuevoCliente(ActionEvent actionEvent) {
+        boolean nuevo = chkNuevoCliente.isSelected();
+
+        boxNuevoCliente.setVisible(nuevo);
+        boxNuevoCliente.setManaged(nuevo);
+    }
+    @FXML public void cargarPedido(Order order) {
         this.pedidoEditar = order;
 
         lblTitulo.setText("Editar pedido.");
@@ -148,6 +184,7 @@ public class OrderFormController {
             cbTipo.setValue("Pasto");
             tfMetros.setText(String.valueOf(grass.getMetrosCuadrados()));
             chkPreparacion.setSelected(grass.isPreparacionTerreno());
+
         }else if (order instanceof OrderInsidePlant){
             OrderInsidePlant plant = (OrderInsidePlant) order;
 
@@ -155,7 +192,35 @@ public class OrderFormController {
             tfDiametro.setText(String.valueOf(plant.getDiametroMaceta()));
             chkDecorativa.setSelected(plant.isMacetaDecorativa());
         }
+        onTipoSeleccionado(null);
         cbTipo.setDisable(true);
+        chkNuevoCliente.setVisible(false);
+        chkNuevoCliente.setDisable(false);
+    }
+    public void modificarPedido(Order datosNuevos) {
+        pedidoEditar.setComuna(datosNuevos.getComuna());
+        pedidoEditar.setDireccionEntrega(datosNuevos.getDireccionEntrega());
+        pedidoEditar.setFechaComprometida(datosNuevos.getFechaComprometida());
+
+        if (pedidoEditar instanceof OrderTree) {
+            OrderTree tree = (OrderTree) pedidoEditar;
+            OrderTree nuevo = (OrderTree) datosNuevos;
+
+            tree.setAltura(nuevo.getAltura());
+            tree.setPlantacionIncluida(nuevo.isPlantacionIncluida());
+        }else if (pedidoEditar instanceof OrderGrass) {
+            OrderGrass grass = (OrderGrass) pedidoEditar;
+            OrderGrass nuevo = (OrderGrass) datosNuevos;
+
+            grass.setMetrosCuadrados(nuevo.getMetrosCuadrados());
+            grass.setPreparacionTerreno(nuevo.isPreparacionTerreno());
+        }else if (pedidoEditar instanceof OrderInsidePlant) {
+            OrderInsidePlant plant = (OrderInsidePlant) pedidoEditar;
+            OrderInsidePlant nuevo = (OrderInsidePlant) datosNuevos;
+
+            plant.setDiametroMaceta(nuevo.getDiametroMaceta());
+            plant.setMacetaDecorativa(nuevo.isMacetaDecorativa());
+        }
     }
 
 }

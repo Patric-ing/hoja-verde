@@ -10,7 +10,7 @@
 <VBox       xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="cl.hojaverde.controller.OrderFormController"
-            prefHeight="400.0" prefWidth="600.0"
+            prefHeight="550.0" prefWidth="600.0"
             spacing="12.0"
             stylesheets="@estilo.css">
 
@@ -20,6 +20,19 @@
     </padding>
 
     <Label fx:id="lblTitulo" styleClass="titulo-seccion" text="Nuevo pedido"/>
+
+    <CheckBox fx:id="chkNuevoCliente"
+              text="Registrar cliente nuevo"
+              onAction="#onNuevoCliente"/>
+
+    <VBox fx:id="boxNuevoCliente" spacing="8.0"
+          visible="false" managed="false">
+        <Label text="Datos del nuevo cliente"/>
+
+        <TextField fx:id="tfRutCliente" promptText="RUT"/>
+        <TextField fx:id="tfNombreCliente" promptText="Nombre Completo"/>
+        <TextField fx:id="tfDireccionCliente" promptText="Direccion"/>
+    </VBox>
 
     <GridPane hgap="8.0" vgap="8.0">
         <columnConstraints>

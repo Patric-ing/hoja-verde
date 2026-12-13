@@ -9,6 +9,9 @@ public class OrderGrass extends Order implements Install {
     public OrderGrass(String identificador, Comuna comuna, String direccionEntrega, LocalDate fechaComprometida, double metrosCuadrados, boolean preparacionTerreno) {
 
         super(identificador, comuna, direccionEntrega, fechaComprometida);
+        if(!identificador.startsWith("HV3-")){
+            throw new IllegalArgumentException("El identificador de pasto debe empezar con HV3.");
+        }
 
         if(metrosCuadrados < 1 || metrosCuadrados > 500) {
             throw new IllegalArgumentException("El metro cuadrado debe ser entre 1 y 500 metros.");
