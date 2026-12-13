@@ -1,14 +1,8 @@
 package cl.hojaverde.controller;
 
-import cl.hojaverde.model.Order;
-import cl.hojaverde.model.OrderTree;
-import cl.hojaverde.model.OrderGrass;
-import cl.hojaverde.model.OrderInsidePlant;
-import cl.hojaverde.model.Client;
-import cl.hojaverde.model.OrderManager;
+import cl.hojaverde.model.*;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
-import cl.hojaverde.model.Comuna;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
