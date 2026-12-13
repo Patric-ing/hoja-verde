@@ -6,6 +6,7 @@ import cl.hojaverde.model.Client;
 import cl.hojaverde.model.OrderGrass;
 import cl.hojaverde.model.OrderInsidePlant;
 import cl.hojaverde.model.OrderTree;
+import cl.hojaverde.repository.Repository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -25,10 +26,12 @@ import javafx.stage.Modality;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import java.io.IOException;
+import java.sql.SQLException;
 import cl.hojaverde.model.Comuna;
 
 public class PrincipalController {
     private OrderManager orderManager;
+    private Repository repository;
     @FXML
     private Label lblCantidadPedidos;
     @FXML
@@ -162,6 +165,9 @@ public class PrincipalController {
         this.orderManager = orderManager;
         actualizarTablas();
         actualizarIndicadores();
+    }
+    public void setRepository(Repository repository){
+        this.repository = repository;
     }
 
     public int obtenerCantidadPedidos() {
@@ -317,15 +323,25 @@ public class PrincipalController {
 
     public void onAgregarCliente(ActionEvent actionEvent) {
         try {
-            orderManager.agregarCliente(tfRut.getText(), tfNombre.getText(), tfDireccion.getText());
+            Client client = new Client(tfRut.getText(), tfNombre.getText(), tfDireccion.getText());
+
+            if (orderManager.buscarClientePorRut(client.getRut()) != null) {
+                mostrarError("Ese RUT ya esta registrado.");
+                return;
+            }
+            repository.agregarCliente(client);
+
+            orderManager.agregarCliente(client.getRut(), client.getNombreCompleto(), client.getDireccion());
 
             actualizarTablas();
             actualizarIndicadores();
-        }catch (IllegalArgumentException e){
+
+        } catch (IllegalArgumentException e) {
             mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            mostrarError("Error al guardar al cliente" + e.getMessage());
         }
     }
-
     public void onEliminarCliente(ActionEvent actionEvent) {
         Client client  = tablaClients.getSelectionModel().getSelectedItem();
 
