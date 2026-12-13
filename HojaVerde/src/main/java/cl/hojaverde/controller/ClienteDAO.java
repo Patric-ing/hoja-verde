@@ -22,7 +22,6 @@ public class ClienteDAO {
         }
     }
 
-    /** Borra el cliente y, por la relación, también sus pedidos. */
     public void eliminar(String rut) throws SQLException {
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement("DELETE FROM cliente WHERE rut = ?")) {
@@ -31,7 +30,6 @@ public class ClienteDAO {
         }
     }
 
-    /** Devuelve todos los clientes con sus pedidos ya cargados. */
     public List<Client> listar() throws SQLException {
         List<Client> lista = new ArrayList<>();
         try (Connection con = Conexion.conectar();
